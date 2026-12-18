@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'HUDManager'">
+    <RepoUrl>https://github.com/kaldigo/HUDManager</RepoUrl>
+    <IconUrl>https://raw.githubusercontent.com/kaldigo/HUDManager/master/HUDManager/images/icon.png</IconUrl>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'HUDManager'">
+    <Content Include="images/icon.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

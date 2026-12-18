@@ -7,6 +7,7 @@ namespace HUDManager.Ui;
 public sealed class WindowManager : IDisposable {
     public Interface Settings { get; }
     public CustomConditions CustomConditions { get; }
+    public HudSharingWindow Sharing { get; }
 
     private readonly IUiBuilder uiBuilder;
     private readonly WindowSystem windowSystem;
@@ -21,6 +22,8 @@ public sealed class WindowManager : IDisposable {
 
         CustomConditions = new CustomConditions(plugin);
         windowSystem.AddWindow(CustomConditions);
+        Sharing = new HudSharingWindow(plugin);
+        windowSystem.AddWindow(Sharing);
 
         uiBuilder.Draw += windowSystem.Draw;
         uiBuilder.OpenConfigUi += Settings.Toggle;

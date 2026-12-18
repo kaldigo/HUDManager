@@ -24,6 +24,8 @@ public partial class LayoutEditor {
     private string? RenameLayoutName { get; set; }
     private string? NewLayoutName { get; set; }
     private string? ImportLayoutName { get; set; }
+    private bool convertClipboardImport;
+    private bool includeExpandedBars;
 
     public LayoutEditor(Plugin plugin, Interface ui) {
         Plugin = plugin;

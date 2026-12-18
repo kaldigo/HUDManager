@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+  <ItemGroup><Compile Include="../../HUDManager/Sharing/ShareProtocol.cs" Link="ShareProtocol.cs" /><Compile Include="../../HUDManager/Sharing/ExpandedBarGeometry.cs" Link="ExpandedBarGeometry.cs" /></ItemGroup>
+</Project>

@@ -7,6 +7,7 @@ using Dalamud.Interface.Utility.Raii;
 using HUDManager.Configuration;
 using HUDManager.Structs;
 using HUDManager.Tree;
+using HUDManager.Sharing;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -167,7 +168,17 @@ public partial class LayoutEditor {
             }
         }
 
+        ImGui.Checkbox("Convert clipboard layout to this screen", ref convertClipboardImport);
         if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Clipboard, "Clipboard") && ImportLayoutName != null) {
+            if (convertClipboardImport) {
+                try {
+                    Plugin.WindowManager.Sharing.BeginImport(ImGui.GetClipboardText(), ImportLayoutName);
+                    ImGui.CloseCurrentPopup();
+                } catch (Exception e) {
+                    Plugin.ChatGui.PrintError("Could not prepare layout conversion: " + e.Message);
+                }
+                return;
+            }
             SavedLayout? saved;
             try {
                 saved = JsonConvert.DeserializeObject<SavedLayout>(ImGui.GetClipboardText());
@@ -225,14 +236,16 @@ public partial class LayoutEditor {
             }
         }
 
+        ImGui.TextWrapped("Clipboard exports include the current resolution and in-game UI scale for conversion on another screen. Export while using the screen settings this layout was designed for.");
+        var sharing = new LayoutSharing(Plugin);
+        if (sharing.HasExpandedHotbars) ImGui.Checkbox("Include Expanded Hotbars Plus bars", ref includeExpandedBars);
         if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Clipboard, "Clipboard")) {
-            var newLayout = new SavedLayout(layout) {
-                Name = string.Empty,
-                Parent = Guid.Empty,
-            };
-            var json = JsonConvert.SerializeObject(newLayout);
-            ImGui.SetClipboardText(json);
-            ReportExport(layout.Name, "the clipboard");
+            try {
+                ImGui.SetClipboardText(sharing.Export(Ui.SelectedLayout, includeExpandedBars));
+                ReportExport(layout.Name, "the clipboard");
+            } catch (Exception e) {
+                Plugin.ChatGui.PrintError("Could not export layout: " + e.Message);
+            }
         }
         return;
 

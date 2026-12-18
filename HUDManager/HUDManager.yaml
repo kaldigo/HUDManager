@@ -9,4 +9,5 @@ description: |-
   - Make child layouts that only affect desired HUD elements
   - Change visibility of job gauges
   - Export and import layouts from text
-repo_url: https://github.com/zacharied/FFXIV-Plugin-HudManager
+repo_url: https://github.com/kaldigo/HUDManager
+icon_url: https://raw.githubusercontent.com/kaldigo/HUDManager/master/HUDManager/images/icon.png
