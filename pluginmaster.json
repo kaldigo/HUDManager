@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "Author": "nebel (prev. ascclemens, Necoji)",
+    "Name": "HUD Manager",
+    "InternalName": "HUDManager",
+    "AssemblyVersion": "2.7.2.4",
+    "Description": "- Save infinite HUD layouts\n- Edit your HUD with precision\n- Automatically swap between HUD layouts based on conditions\n- Make child layouts that only affect desired HUD elements\n- Change visibility of job gauges\n- Export and import layouts from text",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/kaldigo/HUDManager",
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "IconUrl": "https://raw.githubusercontent.com/kaldigo/HUDManager/master/HUDManager/images/icon.png",
+    "Punchline": "Take total control over your HUD.",
+    "AcceptsFeedback": true,
+    "Changelog": "Validated fork update from source eb08cb1087d9194bf759de96f8981a47754e03a3. Build, configuration, merge-policy and package checks passed. Preserves the fork's import conversion and icon customizations. Development preview; native UI acceptance testing remains separate.",
+    "DownloadLinkInstall": "https://github.com/kaldigo/HUDManager/releases/download/v2.7.2.4/HUDManager.zip",
+    "DownloadLinkUpdate": "https://github.com/kaldigo/HUDManager/releases/download/v2.7.2.4/HUDManager.zip",
+    "DownloadLinkTesting": "https://github.com/kaldigo/HUDManager/releases/download/v2.7.2.4/HUDManager.zip"
+  }
+]
