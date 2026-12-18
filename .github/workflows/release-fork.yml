@@ -61,8 +61,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         with:
-          internal-name: HUDManager
-          minimum-version: '2.7.2.3'
+          internal-name: HUDManagerFork
+          minimum-version: '2.7.2.4'
           source-commit: ${{ inputs.source_commit || github.sha }}
           tag: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
       - name: Build the exact source at its planned version
@@ -80,6 +80,8 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           dotnet run --project tests/GeometryChecks -c Release
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet run --project tests/ConfigurationChecks -c Release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python tools/check_package.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Package with source-specific release notes
@@ -90,7 +92,7 @@ jobs:
         shell: pwsh
         run: |
           $kind = if ($env:IS_ROUTINE -eq 'true') { 'Routine upstream update' } else { 'Validated fork update' }
-          "$kind from source $env:SOURCE_COMMIT. Build, configuration, merge-policy and package checks passed. Preserves the fork's import conversion and icon customizations. Development preview; native UI acceptance testing remains separate." | Set-Content "$env:RUNNER_TEMP/plugin-changelog.txt" -Encoding utf8
+          "$kind from source $env:SOURCE_COMMIT. Build, configuration, merge-policy and package checks passed. Preserves the fork's import conversion, compatible settings migration and icon customizations. Development preview; native UI acceptance testing remains separate." | Set-Content "$env:RUNNER_TEMP/plugin-changelog.txt" -Encoding utf8
           python tools/package_release.py --tag $env:RELEASE_TAG --changelog-file "$env:RUNNER_TEMP/plugin-changelog.txt"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Publish or recover the validated release and source feed

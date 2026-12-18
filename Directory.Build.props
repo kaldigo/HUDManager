@@ -1,0 +1,7 @@
+<Project>
+  <!-- Only the install identity changes. Keep upstream namespaces and visible names. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'HUDManager'">
+    <AssemblyName>HUDManagerFork</AssemblyName>
+    <RootNamespace>HUDManager</RootNamespace>
+  </PropertyGroup>
+</Project>

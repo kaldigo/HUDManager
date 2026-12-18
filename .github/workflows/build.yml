@@ -28,6 +28,8 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           dotnet run --project tests/GeometryChecks -c Release
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet run --project tests/ConfigurationChecks -c Release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python tools/check_package.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4

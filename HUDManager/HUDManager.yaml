@@ -1,6 +1,6 @@
 ﻿author: nebel (prev. ascclemens, Necoji)
 name: HUD Manager
-internal_name: HUDManager
+internal_name: HUDManagerFork
 punchline: Take total control over your HUD.
 description: |-
   - Save infinite HUD layouts

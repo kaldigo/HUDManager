@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <DalamudReferenceDir Condition="'$(DALAMUD_HOME)' != ''">$(DALAMUD_HOME)</DalamudReferenceDir>
+    <DalamudReferenceDir Condition="'$(DalamudReferenceDir)' == ''">$(AppData)/XIVLauncher/addon/Hooks/dev</DalamudReferenceDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="HUDManagerFork"><HintPath>../../HUDManager/bin/Release/HUDManagerFork.dll</HintPath></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(DalamudReferenceDir)/Newtonsoft.Json.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

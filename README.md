@@ -1,6 +1,12 @@
 # HUD Manager — Kaldigo fork
 
-A small fork of [HUD Manager](https://github.com/zacharied/FFXIV-Plugin-HudManager), by nebel (previously ascclemens and Necoji). The HUDManager identity, HUD Manager display name, /hudman commands, configuration path and existing swapping behaviour are retained. Additions are optional import conversion, Expanded Hotbars Plus sharing, the icon and upstream maintenance.
+A small fork of [HUD Manager](https://github.com/zacharied/FFXIV-Plugin-HudManager), by nebel (previously ascclemens and Necoji). The install identity is HUDManagerFork so Dalamud can list the custom repository version alongside the official catalog. The visible HUD Manager name, /hudman commands, public namespaces, configuration format and existing swapping behaviour are retained. Additions are optional import conversion, Expanded Hotbars Plus sharing, the icon and upstream maintenance.
+
+## Existing settings
+
+Disable the official HUD Manager copy before enabling this fork, since both use the same commands and IPC contracts. On first load, the fork reads the existing HUDManager.json, migrates it through upstream's normal loader, and saves its own HUDManagerFork.json. The original file is never modified. Layout GUIDs, inherited parent links, elements, windows, custom conditions, role switching and preferences are preserved. Once the fork file exists, it is used exclusively; official settings never overwrite it. Invalid or future-schema settings fail visibly without being reset.
+
+Configuration compatibility tests cover legacy assembly-qualified metadata without loading the official plugin assembly. The migration was also verified against the owner's actual complete Main, Tank and Healer configuration before copying it locally. Personal settings are not committed.
 
 ## Export and import
 
@@ -21,7 +27,7 @@ The companion API uses ExpandedHotbarsPlus.Sharing.Version (1), Export.v1, Valid
 The daily sync workflow follows upstream master using the existing ExpandedHotbars exact-merge preparation, protected-boundary syntax review, branch-tip checks, immutable release actions and missed-dispatch recovery. Configuration, conversion, native activation, dependencies, publishing changes, conflicts and unknown edits require review. Only checked routine changes qualify for automatic merge and release. Actual DLL releases use independent four-part revisions while upstream project versions remain untouched. Releases are development previews. The central DalamudPlugins feed must be registered and verified as part of the same release task; source pushes alone are not installation updates.
 
 Build: `dotnet build HUDManager/HUDManager.csproj -c Release`.
-Checks: `dotnet run --project tests/GeometryChecks -c Release`; `python -m unittest discover -s tests -p 'test_*.py' -v`; `python tools/check_package.py` after building.
+Checks: `dotnet run --project tests/GeometryChecks -c Release`; `python -m unittest discover -s tests -p 'test_*.py' -v`; `dotnet run --project tests/ConfigurationChecks -c Release`; `python tools/check_package.py` after building.
 
 In-game acceptance still needs to cover different resolutions/global scales, inherited layouts, size-only changes, legacy and unconverted imports, and extra-bar copies. A passing build cannot prove native UI appearance.
 

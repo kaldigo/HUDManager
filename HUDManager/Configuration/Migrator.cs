@@ -186,7 +186,7 @@ public static class Migrator
 
     public static Config LoadConfig(Plugin plugin)
     {
-        var managerPath = PluginConfig();
+        var managerPath = ForkConfigMigration.SelectSource(PluginConfig(), PluginConfig("HUDManager"), Config.LatestVersion);
 
         string? text = null;
         if (File.Exists(managerPath)) {

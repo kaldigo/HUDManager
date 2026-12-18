@@ -6,4 +6,9 @@
   <ItemGroup Condition="'$(MSBuildProjectName)' == 'HUDManager'">
     <Content Include="images/icon.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <!-- DalamudPackager discovers YAML by assembly name. Keep the upstream file as the source of truth. -->
+  <Target Name="PrepareForkManifest" BeforeTargets="DefaultDalamudPackagerDebug;DefaultDalamudPackagerRelease"
+          Condition="'$(MSBuildProjectName)' == 'HUDManager'">
+    <Copy SourceFiles="$(ProjectDir)HUDManager.yaml" DestinationFiles="$(ProjectDir)HUDManagerFork.yaml" />
+  </Target>
 </Project>

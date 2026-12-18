@@ -67,6 +67,8 @@ public sealed class Plugin : IDalamudPlugin
         IGameConfig gameConfig,
         INotificationManager notificationManager)
     {
+        if (commandManager.Commands.ContainsKey("/hudman"))
+            throw new InvalidOperationException("Disable the other HUD Manager copy before enabling this fork. Your existing layouts and settings carry over automatically on first load.");
         Interface = pluginInterface;
         Log = pluginLog;
         CommandManager = commandManager;
@@ -93,7 +95,7 @@ public sealed class Plugin : IDalamudPlugin
 
         try {
             var assembly = Assembly.GetExecutingAssembly();
-            var resourceName = $"{assembly.GetName().Name}.help.yaml";
+            var resourceName = "HUDManager.help.yaml";
             using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(resourceName);
             if (stream != null) {
                 using var reader = new StreamReader(stream);
